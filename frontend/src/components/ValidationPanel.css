@@ -1,0 +1,232 @@
+.validation-panel {
+    animation: fadeIn 0.4s ease;
+}
+
+.validation-loading,
+.validation-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    min-height: 300px;
+}
+
+.validation-empty svg {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+}
+
+.validation-empty h4 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.validation-empty p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    max-width: 280px;
+}
+
+.validation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.validation-header h3 {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.btn-sm {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.75rem;
+}
+
+.scores-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.main-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.main-score span {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+.secondary-scores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+}
+
+.score-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.score-card span {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.score-ring {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-ring svg {
+    transform: rotate(-90deg);
+}
+
+.score-ring circle {
+    transition: stroke-dashoffset 1s ease;
+}
+
+.score-value {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-ring-lg .score-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.score-ring-md .score-number {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.score-label {
+    font-size: 0.6rem;
+    color: var(--color-text-muted);
+}
+
+.validation-summary {
+    padding: var(--spacing-md);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.validation-summary p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+}
+
+.validation-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.validation-section h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.validation-section.strengths h4 {
+    color: var(--color-success);
+}
+
+.validation-section.weaknesses h4 {
+    color: var(--color-warning);
+}
+
+.validation-section.suggestions h4 {
+    color: var(--color-info);
+}
+
+.validation-section ul {
+    margin: 0;
+    padding-left: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.validation-section li {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.suggestion-item {
+    padding: var(--spacing-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.suggestion-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.badge-high {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-error);
+}
+
+.badge-medium {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--color-warning);
+}
+
+.badge-low {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--color-success);
+}
+
+.suggestion-category {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+}
+
+.suggestion-text {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+.suggestion-reason {
+    margin: var(--spacing-xs) 0 0;
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+}

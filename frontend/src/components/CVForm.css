@@ -1,0 +1,128 @@
+.cv-form-container {
+    animation: fadeIn 0.4s ease;
+}
+
+.cv-form-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.cv-form-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.cv-form-header p {
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+.cv-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--color-text);
+    font-size: 0.875rem;
+}
+
+.form-group textarea {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 280px;
+    padding: var(--spacing-md);
+    resize: vertical;
+}
+
+.form-group textarea:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.form-group textarea::placeholder {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.char-count {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+}
+
+.char-count.valid {
+    color: var(--color-success);
+}
+
+.btn-clear {
+    font-size: 0.75rem;
+    padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.btn-generate {
+    padding: var(--spacing-md) var(--spacing-2xl);
+    font-size: 1rem;
+    font-weight: 600;
+    min-width: 200px;
+}
+
+.btn-generate:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-tips {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-md);
+}
+
+.form-tips h4 {
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+}
+
+.form-tips ul {
+    margin: 0;
+    padding-left: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.form-tips li {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .btn-generate {
+        width: 100%;
+    }
+}
