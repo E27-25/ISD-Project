@@ -1,13 +1,15 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import Groq from 'groq-sdk';
 import dotenv from 'dotenv';
 
 dotenv.config({ path: '../.env' });
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const groq = new Groq({
+    apiKey: process.env.GROQ_API_KEY
+});
+
+const MODEL = 'qwen/qwen3-32b';
 
 export async function generateCV(userDescription) {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
-
     const prompt = `You are an expert CV/Resume writer and LaTeX specialist. Your task is to generate a professional, well-formatted LaTeX CV from the user's description.
 
 USER DESCRIPTION:
@@ -36,9 +38,19 @@ Do not include any explanations, markdown code blocks, or additional text.
 Generate the LaTeX CV now:`;
 
     try {
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        let latexCode = response.text();
+        const completion = await groq.chat.completions.create({
+            model: MODEL,
+            messages: [
+                {
+                    role: 'user',
+                    content: prompt
+                }
+            ],
+            temperature: 0.7,
+            max_tokens: 4096
+        });
+
+        let latexCode = completion.choices[0].message.content;
 
         // Clean up the response - remove markdown code blocks if present
         latexCode = latexCode.replace(/```latex\n?/g, '').replace(/```\n?/g, '');
@@ -58,7 +70,7 @@ Generate the LaTeX CV now:`;
             message: 'CV generated successfully'
         };
     } catch (error) {
-        console.error('Gemini API Error:', error);
+        console.error('Groq API Error:', error);
         return {
             success: false,
             error: error.message,
@@ -68,8 +80,6 @@ Generate the LaTeX CV now:`;
 }
 
 export async function refineCV(currentLatex, refinementRequest) {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
-
     const prompt = `You are an expert CV/Resume writer and LaTeX specialist. The user wants to refine their existing CV.
 
 CURRENT LATEX CV:
@@ -91,9 +101,19 @@ Do not include any explanations or markdown code blocks.
 Generate the refined LaTeX CV:`;
 
     try {
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        let latexCode = response.text();
+        const completion = await groq.chat.completions.create({
+            model: MODEL,
+            messages: [
+                {
+                    role: 'user',
+                    content: prompt
+                }
+            ],
+            temperature: 0.7,
+            max_tokens: 4096
+        });
+
+        let latexCode = completion.choices[0].message.content;
 
         latexCode = latexCode.replace(/```latex\n?/g, '').replace(/```\n?/g, '');
         latexCode = latexCode.trim();
@@ -104,7 +124,7 @@ Generate the refined LaTeX CV:`;
             message: 'CV refined successfully'
         };
     } catch (error) {
-        console.error('Gemini API Error:', error);
+        console.error('Groq API Error:', error);
         return {
             success: false,
             error: error.message,

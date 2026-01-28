@@ -1,6 +1,6 @@
 # Agentic AI CV Generator Pipeline
 
-A modern web application that uses Google Gemini AI to generate professional LaTeX CVs from text descriptions.
+A modern web application that uses Groq AI (qwen/qwen3-32b) to generate professional LaTeX CVs from text descriptions.
 
 ## Features
 
@@ -14,7 +14,7 @@ A modern web application that uses Google Gemini AI to generate professional LaT
 ## Prerequisites
 
 - Node.js 18+
-- Google Gemini API key
+- Groq API key (get one at https://console.groq.com/keys)
 - LaTeX installation (optional, for local PDF generation)
 
 ## Quick Start
@@ -27,7 +27,7 @@ A modern web application that uses Google Gemini AI to generate professional LaT
 2. **Set up environment variables:**
    ```bash
    cp .env.example .env
-   # Edit .env and add your GEMINI_API_KEY
+   # Edit .env and add your GROQ_API_KEY
    ```
 
 3. **Start development servers:**

@@ -1,13 +1,15 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import Groq from 'groq-sdk';
 import dotenv from 'dotenv';
 
 dotenv.config({ path: '../.env' });
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const groq = new Groq({
+    apiKey: process.env.GROQ_API_KEY
+});
+
+const MODEL = 'qwen/qwen3-32b';
 
 export async function validateCV(latexCV, originalDescription) {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
-
     const prompt = `You are an expert CV reviewer and career consultant. Analyze the following CV and provide detailed feedback.
 
 ORIGINAL USER DESCRIPTION:
@@ -48,9 +50,19 @@ OUTPUT FORMAT (JSON):
 Return ONLY valid JSON, no markdown code blocks or additional text.`;
 
     try {
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        let jsonText = response.text();
+        const completion = await groq.chat.completions.create({
+            model: MODEL,
+            messages: [
+                {
+                    role: 'user',
+                    content: prompt
+                }
+            ],
+            temperature: 0.5,
+            max_tokens: 2048
+        });
+
+        let jsonText = completion.choices[0].message.content;
 
         // Clean up response
         jsonText = jsonText.replace(/```json\n?/g, '').replace(/```\n?/g, '');
@@ -79,8 +91,6 @@ Return ONLY valid JSON, no markdown code blocks or additional text.`;
 }
 
 export async function suggestImprovements(latexCV, targetRole = null) {
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
-
     const roleContext = targetRole
         ? `The user is targeting the role: ${targetRole}`
         : 'Provide general career improvement suggestions';
@@ -114,9 +124,19 @@ OUTPUT FORMAT (JSON):
 Return ONLY valid JSON.`;
 
     try {
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        let jsonText = response.text();
+        const completion = await groq.chat.completions.create({
+            model: MODEL,
+            messages: [
+                {
+                    role: 'user',
+                    content: prompt
+                }
+            ],
+            temperature: 0.5,
+            max_tokens: 2048
+        });
+
+        let jsonText = completion.choices[0].message.content;
 
         jsonText = jsonText.replace(/```json\n?/g, '').replace(/```\n?/g, '');
         jsonText = jsonText.trim();
